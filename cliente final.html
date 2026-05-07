@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLUXO Cliente PRO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --gold:#fbbf24;
+    --dark:#111827;
+    --bg:#f3f4f6;
+    --red:#ef4444;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--gold);
+    transition:0.3s;
+}
+
+.logo img:hover{
+    transform:scale(1.05);
+}
+
+.logo h2{
+    font-size:24px;
+}
+
+.location{
+    color:gray;
+    font-size:14px;
+}
+
+/* HERO */
+
+.hero{
+    margin:20px;
+    background:linear-gradient(135deg,#000,#1f2937);
+    color:white;
+    border-radius:28px;
+    padding:40px;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.hero span{
+    color:var(--gold);
+}
+
+/* PRODUCTS */
+
+.container{
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,0.06);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:20px;
+}
+
+.card-body h3{
+    margin-bottom:10px;
+}
+
+.card-body p{
+    color:gray;
+    margin-bottom:15px;
+}
+
+.price{
+    color:var(--red);
+    font-size:24px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:var(--dark);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+
+<img src="img/logo.jpeg" alt="FLUXO">
+
+<div>
+<h2>FLUXO</h2>
+<div class="location">Madrid, Cundinamarca</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<h1>Tu comida favorita <span>más rápido</span></h1>
+
+<p>Entrega rápida, segura y confiable.</p>
+
+</div>
+
+<!-- PRODUCTOS -->
+
+<div class="container">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+
+<div class="card-body">
+
+<h3>Hamburguesa Royale</h3>
+
+<p>Carne premium con queso cheddar.</p>
+
+<div class="price">$25.000 COP</div>
+
+<button class="btn"
+onclick="pedir('Hamburguesa Royale')">
+Pedir ahora
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1601924582975-7e2f7d8e5b0b">
+
+<div class="card-body">
+
+<h3>Pizza Especial</h3>
+
+<p>Masa artesanal premium.</p>
+
+<div class="price">$30.000 COP</div>
+
+<button class="btn"
+onclick="pedir('Pizza Especial')">
+Pedir ahora
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function pedir(producto){
+
+const pedidos=JSON.parse(localStorage.getItem('pedidos')) || [];
+
+pedidos.push({
+id:Math.floor(Math.random()*1000),
+producto:producto,
+estado:'Preparando',
+destino:'Barrio La Esperanza, Madrid Cundinamarca'
+});
+
+localStorage.setItem('pedidos',JSON.stringify(pedidos));
+
+alert('Pedido realizado correctamente');
+
+}
+
+</script>
+
+</body>
+</html>

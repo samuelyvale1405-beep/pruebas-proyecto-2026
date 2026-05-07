@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FLUXO Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:#f3f4f6;
+display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:260px;
+height:100vh;
+background:#0f172a;
+color:white;
+padding:25px;
+}
+
+.logo{
+text-align:center;
+margin-bottom:40px;
+}
+
+.logo img{
+width:95px;
+height:95px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #fbbf24;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.menu p{
+margin-bottom:20px;
+cursor:pointer;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+input{
+width:100%;
+padding:14px;
+margin-bottom:12px;
+border-radius:12px;
+border:1px solid #ddd;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#10b981;
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+padding:18px;
+border-radius:18px;
+margin-bottom:12px;
+}
+
+.estado{
+padding:8px 12px;
+border-radius:10px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img src="img/logo.jpeg" alt="FLUXO">
+
+<h2>FLUXO</h2>
+
+</div>
+
+<div class="menu">
+
+<p>📊 Dashboard</p>
+
+<p>🚚 Repartidores</p>
+
+<p>📦 Pedidos</p>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="card">
+
+<h2>Nuevo repartidor</h2>
+
+<input type="text" id="nombre" placeholder="Nombre">
+
+<input type="text" id="documento" placeholder="Documento">
+
+<input type="password" id="password" placeholder="Contraseña">
+
+<button onclick="guardar()">
+Guardar repartidor
+</button>
+
+</div>
+
+<div id="lista"></div>
+
+</div>
+
+<script>
+
+function guardar(){
+
+const reps=JSON.parse(localStorage.getItem('repartidores')) || [];
+
+reps.push({
+nombre:nombre.value,
+documento:documento.value,
+password:password.value,
+estado:'habilitado'
+});
+
+localStorage.setItem('repartidores',JSON.stringify(reps));
+
+render();
+
+}
+
+function render(){
+
+const reps=JSON.parse(localStorage.getItem('repartidores')) || [];
+
+document.getElementById('lista').innerHTML=
+
+reps.map((r,i)=>`
+
+<div class="item">
+
+<div>
+
+<h3>${r.nombre}</h3>
+
+<p>${r.documento}</p>
+
+</div>
+
+<div class="estado"
+style="background:${r.estado==='habilitado' ? '#10b981' : '#ef4444'}"
+onclick="toggle(${i})">
+
+${r.estado}
+
+</div>
+
+</div>
+
+`).join('');
+
+}
+
+function toggle(i){
+
+let reps=JSON.parse(localStorage.getItem('repartidores'));
+
+reps[i].estado=
+reps[i].estado==='habilitado'
+?'deshabilitado'
+:'habilitado';
+
+localStorage.setItem('repartidores',JSON.stringify(reps));
+
+render();
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
